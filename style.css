@@ -1,0 +1,134 @@
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+  overflow-x: hidden;
+}
+
+.fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  70% { transform: scale(1.25); opacity: 0; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+
+.pulse-dot::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  background-color: currentColor;
+  animation: pulseRing 1.8s infinite;
+}
+
+/* Destello visual cuando un KPI reacciona en vivo */
+@keyframes kpiHighlight {
+  0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45); transform: scale(1.015); }
+  70% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); transform: scale(1); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); transform: scale(1); }
+}
+
+.kpi-updated {
+  animation: kpiHighlight 0.85s ease-out;
+}
+
+/* Scrollbar sutil para contenedores horizontales en tablet */
+.custom-scrollbar::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+/* ===================================================================== */
+/* ADAPTACIÓN TABLET (<= 1024px)                                         */
+/* ===================================================================== */
+@media (max-width: 1024px) {
+  .responsive-agenda-table th,
+  .responsive-agenda-table td {
+    padding: 0.75rem 0.75rem;
+  }
+}
+
+/* ===================================================================== */
+/* ADAPTACIÓN MÓVIL (<= 640px)                                           */
+/* ===================================================================== */
+@media (max-width: 640px) {
+  button,
+  select,
+  input[type="text"],
+  textarea {
+    min-height: 40px;
+  }
+
+  .responsive-agenda-table thead {
+    display: none;
+  }
+
+  .responsive-agenda-table,
+  .responsive-agenda-table tbody,
+  .responsive-agenda-table tr,
+  .responsive-agenda-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .responsive-agenda-table tbody {
+    padding: 0.75rem;
+  }
+
+  .responsive-agenda-table tr {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.875rem;
+    padding: 0.75rem;
+    margin-bottom: 0.75rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+
+  .responsive-agenda-table td {
+    padding: 0.45rem 0;
+    border: none !important;
+    background: transparent !important;
+  }
+
+  .responsive-agenda-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b;
+    margin-bottom: 0.2rem;
+  }
+
+  #toast-container {
+    left: 1rem;
+    right: 1rem;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  #toast-container > div {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .modal-card-mobile {
+    max-height: 90dvh;
+    overflow-y: auto;
+  }
+}
